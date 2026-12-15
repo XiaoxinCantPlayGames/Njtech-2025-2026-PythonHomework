@@ -15,20 +15,17 @@
 #29
 
 
-
-
-
-
-
-def fun1(x):
-    if x==1:
-        return False
+# 函数
+# 判断素数函数
+def isSushu(n):
+    if n in (0,1): # 0 1 不是素数
+        return 0
+    for j in range(2,n):
+        if n % j == 0:
+            return 0 # 0等价于False
     else:
-        for i in range(2,x):
-            if x%i==0:
-                return False
-        else:
-            return True
+        return 1 # 1等价于True
+    
 #错误写法：
 #        for i in range(2,x):
 #            if x%i!=0:
@@ -38,15 +35,48 @@ def fun1(x):
 #除以一个因数没有余数不一定是素数
 #除以一个因数等于0一定不是素数
         
-m=eval(input())
-n=eval(input())
-for j in range(m,n+1):
-    k=j
-    while k!=0:#不确定多久结束，用while循环
-        if fun1(k)==False:
+
+# 输入        
+x = int(input())
+y = int(input())
+
+
+# 判断算法1（使用了try-except语句）
+for i in range(x,y+1):
+    num  = i
+    try:
+        while num >= 1:
+            if isSushu(num):
+                num = num // 10 # 地板除：目的除掉最后一位数
+                continue
+            else:
+                raise # 生成一个错误，然后执行except的代码，使代码跳出两层循环
+        print(i)
+    except:
+        continue
+
+# 判断算法2（flag标记）
+for i in range(x,y+1):
+    flag = 0 # 用于标记是不是满足之后的条件
+    num  = i
+    while num >= 1:
+        if isSushu(num):
+            num = num // 10 # 地板除：目的除掉最后一位数
+            continue
+        else:
+            flag = 1 # 不满足则标记为1
+            break
+    if flag: # 标记为1，条件成立，continue结束本次循环，这次循环的i不是幸运素数
+        continue
+    else:
+        print(i)
+
+# 判断算法3
+for i in range(x,y+1):
+    k=i
+    while k != 0:#不确定多久结束，用while循环
+        if isSushu(k) == False:
             break
         k=k//10
     else:#else在for，while中的应用
-        print(j)
-   
-
+        print(i)

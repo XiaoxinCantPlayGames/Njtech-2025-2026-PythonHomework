@@ -7,12 +7,6 @@
 
 
 
-
-
-
-
-
-
 x=eval(input())
 if x <0:
     print(0)
